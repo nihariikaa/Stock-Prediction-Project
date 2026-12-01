@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Backend artifacts
+backend/instance/
+backend/future_predictions/
+*.db
+*.sqlite3
+*.h5
+*.keras
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+.turbo/
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

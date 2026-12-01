@@ -13,23 +13,29 @@ import pandas as pd
 from werkzeug.utils import secure_filename
 from flask_mail import Mail, Message
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 app = Flask(__name__)
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///stock_predictor.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL', 'sqlite:///stock_predictor.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db.init_app(app)
 CORS(app)  # Allow requests from frontend
 
-app.config['MAIL_SERVER'] = 'smtp.gmail.com'  # or your email provider
-app.config['MAIL_PORT'] = 587
-app.config['MAIL_USE_TLS'] = True
-app.config['MAIL_USERNAME'] = 'niharika.thapa@deerwalk.edu.np'
-app.config['MAIL_PASSWORD'] = 'vghr qaqx cdxq cjji  '  # not your actual password — use app password
-app.config['MAIL_DEFAULT_SENDER'] = 'niharika.thapa@deerwalk.edu.np'
+app.config['MAIL_SERVER'] = os.getenv('MAIL_SERVER', 'smtp.gmail.com')
+app.config['MAIL_PORT'] = int(os.getenv('MAIL_PORT', 587))
+app.config['MAIL_USE_TLS'] = os.getenv('MAIL_USE_TLS', 'true').lower() == 'true'
+app.config['MAIL_USERNAME'] = os.getenv('MAIL_USERNAME')
+app.config['MAIL_PASSWORD'] = os.getenv('MAIL_PASSWORD')
+app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_DEFAULT_SENDER') or os.getenv('MAIL_USERNAME')
 
 mail = Mail(app)
 
 bcrypt = Bcrypt(app)
-SECRET_KEY = "supersecterkey"
+SECRET_KEY = os.getenv('SECRET_KEY', 'dev-insecure-change-me')
 
 users_db = [ ]
 
@@ -497,4 +503,4 @@ def get_candlestick_html():
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    app.run(debug=False, port=5000)
+    app.run(debug=False, port=int(os.getenv('PORT', 5000)))
